@@ -34,7 +34,7 @@ mini-dfs-sim/
 │   ├── node_2/                 # Penyimpanan nyata untuk data milik Container Node 2.
 │   └── node_3/                 # Penyimpanan nyata untuk data milik Container Node 3.
 │
-└── docs/                       # Direktori untuk dokumentasi, skema, dan laporan analisis.
+└── docs/                       # Direktori untuk dokumentasi, skema, dan laporan analisis. (optional)
     ├── architecture_diagram.png # Gambar visualisasi arsitektur sistem DFS.
     ├── metadata_schema.json    # Contoh skema struktur metadata file (File ID, Nama, Owner, dll) dalam bentuk JSON.
     └── consistency_analysis.md # Laporan analitis mengenai skenario ketidakkonsistenan data (Strong vs Eventual Consistency).

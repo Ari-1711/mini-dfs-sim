@@ -58,7 +58,7 @@ python client/client_cli.py upload testfile.bin
 #### Contoh Upload File Asli (PDF / DOCX)
 Karena sistem membaca *raw bytes*, Anda bebas meng-*upload* dokumen jenis apa pun selama filenya berada di dalam direktori klien.
 ```bash
-# Contoh jika Anda menempatkan file proposal.pdf atau laporan.docx di dalam folder proyek
+# ini harus filenya di taro di folder mini-dfs-sim 
 python client/client_cli.py upload proposal.pdf
 python client/client_cli.py upload laporan.docx
 ```

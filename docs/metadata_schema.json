@@ -1,0 +1,28 @@
+{
+  "files": {
+    "contoh_file.txt": {
+      "id": "001",
+      "filename": "contoh_file.txt",
+      "owner": "Kelompok1",
+      "size": 2048576,
+      "node": ["node1", "node2", "node3"],
+      "replica": 3,
+      "permission": "rw-r--r--",
+      "timestamp": "2026-07-25T18:32:00Z",
+      "chunks": [
+        "contoh_file.txt_a1b2c3d4_part0",
+        "contoh_file.txt_a1b2c3d4_part1"
+      ]
+    }
+  },
+  "chunks": {
+    "contoh_file.txt_a1b2c3d4_part0": [
+      "node1",
+      "node3"
+    ],
+    "contoh_file.txt_a1b2c3d4_part1": [
+      "node2",
+      "node1"
+    ]
+  }
+}

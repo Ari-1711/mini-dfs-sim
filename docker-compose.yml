@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  master:
+    build:
+      context: .
+      dockerfile: master/Dockerfile
+    container_name: dfs_master
+    ports:
+      - "8000:8000"
+    environment:
+      - REPLICATION_FACTOR=2
+    networks:
+      - dfs_network
+
+  node1:
+    build:
+      context: .
+      dockerfile: storage_node/Dockerfile
+    container_name: dfs_node1
+    ports:
+      - "8001:8001"
+    environment:
+      - NODE_ID=node1
+      - NODE_PORT=8001
+      - MASTER_URL=http://master:8000
+    volumes:
+      - ./storage_data/node_1:/app/data
+    networks:
+      - dfs_network
+    depends_on:
+      - master
+
+  node2:
+    build:
+      context: .
+      dockerfile: storage_node/Dockerfile
+    container_name: dfs_node2
+    ports:
+      - "8002:8002"
+    environment:
+      - NODE_ID=node2
+      - NODE_PORT=8002
+      - MASTER_URL=http://master:8000
+    volumes:
+      - ./storage_data/node_2:/app/data
+    networks:
+      - dfs_network
+    depends_on:
+      - master
+
+  node3:
+    build:
+      context: .
+      dockerfile: storage_node/Dockerfile
+    container_name: dfs_node3
+    ports:
+      - "8003:8003"
+    environment:
+      - NODE_ID=node3
+      - NODE_PORT=8003
+      - MASTER_URL=http://master:8000
+    volumes:
+      - ./storage_data/node_3:/app/data
+    networks:
+      - dfs_network
+    depends_on:
+      - master
+
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    container_name: dfs_client
+    # Client tidak mengekspos port, hanya menjalankan script CLI secara interaktif (atau manual)
+    tty: true
+    stdin_open: true
+    environment:
+      - MASTER_URL=http://master:8000
+    volumes:
+      - ./client:/app/client
+      - ./:/app
+    networks:
+      - dfs_network
+    depends_on:
+      - master
+      - node1
+      - node2
+      - node3
+
+networks:
+  dfs_network:
+    driver: bridge

@@ -72,7 +72,7 @@ def upload_file(filepath: str, owner: str = "default_user"):
     except Exception as e:
         print(f"Error during upload: {e}")
 
-def download_file(filename: str, output_dir: str = "."):
+def download_file(filename: str, output_path: str = None, output_dir: str = "."):
     print(f"Starting download for {filename}...")
     
     # 1. Request file info from master
@@ -116,9 +116,12 @@ def download_file(filename: str, output_dir: str = "."):
             downloaded_chunks.append(chunk_data)
 
         # 3. Merge chunks
-        output_path = os.path.join(output_dir, filename)
-        merge_chunks(downloaded_chunks, output_path)
-        print(f"Download complete. File saved to {output_path}")
+        if output_path:
+            final_path = output_path
+        else:
+            final_path = os.path.join(output_dir, filename)
+        merge_chunks(downloaded_chunks, final_path)
+        print(f"Download complete. File saved to {final_path}")
 
     except Exception as e:
         print(f"Error during download: {e}")
@@ -145,6 +148,7 @@ if __name__ == "__main__":
 
     download_parser = subparsers.add_parser("download", help="Download a file from DFS")
     download_parser.add_argument("filename", type=str, help="Name of file in DFS")
+    download_parser.add_argument("output_path", type=str, nargs='?', default=None, help="Optional output filename or path")
     download_parser.add_argument("--output", type=str, default=".", help="Output directory")
 
     list_parser = subparsers.add_parser("list", help="List all files in DFS")
@@ -154,7 +158,7 @@ if __name__ == "__main__":
     if args.command == "upload":
         upload_file(args.filepath)
     elif args.command == "download":
-        download_file(args.filename, args.output)
+        download_file(args.filename, args.output_path, args.output)
     elif args.command == "list":
         list_files()
     else:

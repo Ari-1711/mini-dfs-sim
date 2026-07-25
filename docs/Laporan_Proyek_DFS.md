@@ -67,10 +67,10 @@ Misalkan Node 1 mencatat nilai "stok = 50", sedangkan Node 2 mencatat "stok = 45
 - **Pilihan Kita**: Proyek DFS kita condong pada **Eventual Consistency**. Pada skala *big data*, menunda Klien demi sinkronisasi akan mematikan performa (terlalu banyak *bottleneck*). Mengorbankan akurasi sepersekian detik demi performa kecepatan dinilai lebih berharga (*High Availability*).
 
 ## 7. Analisis Failure Handling
-**Skenario**: Node 2 tiba-tiba mati terbakar.
+**Skenario**: Node 2 tiba-tiba mati terbakar (Disimulasikan dengan perintah `docker stop dfs_node2`).
 1. Karena Master tidak menerima sinyal *heartbeat* dari Node 2 selama > 30 detik, Master menandai Node 2 sebagai **"Dead"**.
-2. Saat ada Klien ingin men-*download* file yang sebelumnya berada di Node 2, Master akan melihat metadata dan menyadari bahwa file tersebut direplikasi (Backup) ke Node 3.
-3. Master mengarahkan Klien untuk mengunduhnya dari Node 3. Data selamat dan Klien bahkan tidak sadar bahwa Node 2 mati.
+2. Saat Klien mengeksekusi perintah *download* dengan penamaan kustom (`python client_cli.py download testfile.txt recovered.txt`), Master menyadari bahwa sebagian data berada di Node 2 yang sudah mati, namun memiliki replikasi (Backup) di Node 3.
+3. Klien yang dibekali logika *Failover* otomatis beralih untuk mengunduh data dari Node 3. Data terselamatkan (tergabung utuh menjadi `recovered.txt`) dan proses berjalan mulus tanpa terganggu oleh Node 2 yang mati.
 
 ## 8. Analisis Virtualisasi
 Mengapa menggunakan **Docker**?
@@ -88,6 +88,7 @@ Sistem penyimpanan sangat rentan. Berikut identifikasi 5 ancaman dan usulan meka
 
 ## 10. Evaluasi Sistem
 - **Availability (Ketersediaan)**: Sangat **Tinggi**. Berkat faktor replikasi 2, sistem tetap hidup meskipun 1 dari 3 node hancur total.
+- **Manajemen Memori (Thrashing & Paging)**: Pemantauan OS (menggunakan pustaka *psutil* via `monitor.py`) menunjukkan bahwa meskipun menjalankan 5 *container* sekaligus, Sistem Operasi tidak mengalami gejala **Thrashing** (aktivitas *Swap/Virtual Memory* stabil). Hal ini dikarenakan mekanisme pemecahan file (*Chunking* berukuran 1MB) berhasil mencegah terjadinya lonjakan pemakaian RAM secara instan.
 - **Scalability (Skalabilitas)**: **Horizontal**. Jika *user* bertambah menjadi 1000, kita hanya perlu menambahkan blok `node4`, `node5`, hingga `node100` di dalam `docker-compose.yml` tanpa mengubah kodingan program sedikit pun.
 - **Performance (Kinerja)**: **Bottleneck Terbesar** ada pada Klien dan Jaringan Master. Karena file mengalir dari Klien ke Master lalu ke banyak Node secara berurutan, kecepatan *upload* sepenuhnya bergantung pada *bandwith* Klien.
 - **Security (Keamanan)**: **Kelemahan Sistem** saat ini adalah penggunaan *API Key* statis yang dikirim dalam bentuk *plain text*. Sangat rentan terhadap penyadapan (Sniffing). Solusinya adalah migrasi ke JWT Token + protokol HTTPS.

@@ -27,10 +27,15 @@ File ini berisi **panduan langkah demi langkah beserta kode (*command*)** yang w
    ```
    *(Tunjuk ke layar bahwa ada 1 container master, 3 node, dan 1 client yang sedang 'Up' di port masing-masing).*
 
-3. Buka file `docs/metadata_schema.json` di layar atau jalankan perintah cek daftar file di klien untuk membuktikan struktur metadata:
+3. Buka terminal masuk ke master server
    ```bash
-   docker exec -it dfs_client python client/client_cli.py list
+   docker exec -it dfs_master sh
    ```
+   lalu cek metadata.json jelaskan field tsb 
+   ```bash
+   cat metadata.json
+   ```
+
 
 **Skrip Verbal:**
 - "Seperti yang terlihat di diagram, arsitektur kami terdiri dari 1 Master Node yang memegang catatan metadata, 3 Storage Node sebagai pekerja fisik penyimpanan, dan 1 Klien sebagai jembatan."

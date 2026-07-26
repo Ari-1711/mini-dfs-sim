@@ -29,6 +29,7 @@
   * Logika aplikasi dibangun menggunakan **Python**.
   * Sistem divirtualisasikan pakai **Docker & Docker Compose**.
   * Kelima *node* tersebut terisolasi dan komunikasi terpusat via **Docker Network** (`dfs_network`).
+  * Dapat dilihat dari output docker network inspect, jaringan mini-dfs-sim_dfs_network menggunakan driver bridge privat dengan Subnet 172.18.0.0/16. Seluruh container—mulai dari Master, Client, hingga DataNode 1, 2, dan 3—terhubung dan mendapatkan IP internal terisolasi masing-masing dari 172.18.0.2 sampai 172.18.0.6
 
 ---
 

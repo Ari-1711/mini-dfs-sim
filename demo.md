@@ -7,7 +7,7 @@ File ini berisi **panduan langkah demi langkah beserta kode (*command*)** yang w
 ## 1. Pembukaan & Pengenalan (Durasi: ~1–1.5 Menit)
 
 **Aksi:** 
-- Tampilkan wajah Anda / presentasi *slide* awal jika ada.
+- Tampilkan wajah Anda.
 - Tidak ada kode yang perlu dijalankan.
 
 **Skrip Verbal:**

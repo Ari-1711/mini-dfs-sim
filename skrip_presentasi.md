@@ -141,8 +141,7 @@
 
 ## 8. Penutup & Kesimpulan
 
-> **TINDAKAN / VISUAL:**
-> Tampilkan wajah lagi di kamera, senyum.
+>
 
 * **Kesimpulan:**
   * Prototipe Mini-DFS terbukti menjawab tantangan studi kasus startup:

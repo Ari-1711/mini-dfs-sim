@@ -2,6 +2,10 @@
 
 Proyek ini adalah simulasi skala kecil dari sistem file terdistribusi (seperti HDFS) yang diimplementasikan menggunakan Python (FastAPI) dan diorkestrasi menggunakan Docker Compose.
 
+## Arsitektur
+
+![Architecture Diagram](docs/Architecture_diagram.png)
+
 ## Fitur Utama
 
 - **Master Node (Metadata Server)**: Menyimpan informasi lokasi chunk, daftar file, dan mengelola pendaftaran Storage Node.

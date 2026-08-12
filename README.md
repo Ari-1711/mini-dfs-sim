@@ -4,7 +4,7 @@ Proyek ini adalah simulasi skala kecil dari sistem file terdistribusi (seperti H
 
 ## Arsitektur
 
-![Architecture Diagram](docs/Architecture_diagram.png)
+![Architecture Diagram](https://raw.githubusercontent.com/Ari-1711/mini-dfs-sim/main/docs/architecture_diagram.png)
 
 ## Fitur Utama
 
